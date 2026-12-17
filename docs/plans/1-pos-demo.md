@@ -30,7 +30,7 @@ Project `pos-demo` (`prj_01ma2pk4t13dfyxezc708qaf4a`), play org.
   - Names are 1–60 characters, quantity 1–99 per line, 50 lines per sale.
   - Tendered cash must cover the total and be under $100,000.
   - At most 200 active products and 5,000 sales a day; past those, writes answer 429.
-- **Rate limit:** 60 writes a minute per client address (from `X-Forwarded-For`, first hop), in memory. One replica, so that's enough.
+- **Rate limit:** 60 writes a minute per client address (the last `X-Forwarded-For` hop, the one the edge adds, so a client cannot forge it), in memory. One replica, so that's enough.
 - **Output:** text is rendered as text (React escapes it); nothing a visitor types is ever interpreted as HTML.
 - **Banner:** "Demo: payments are simulated and data resets every night at 04:00 UTC."
 
