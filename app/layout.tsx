@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, JetBrains_Mono } from 'next/font/google'
 import { Logo } from '@/components/logo'
 import { Nav } from '@/components/nav'
+import { requestOrigin } from '@/lib/origin'
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist', display: 'swap' })
@@ -11,7 +12,12 @@ const wordmark = JetBrains_Mono({ subsets: ['latin'], weight: '700', variable: '
 const DESCRIPTION =
   'A point of sale demo running on Basekick: ring up anything, take a simulated payment, print the receipt and watch the day’s sales.'
 
-export const metadata: Metadata = {
+// Absolute URLs (og:image) use the host that served the page.
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...metadata, metadataBase: await requestOrigin('https://pos-bjlr.stl.basekick.dev') }
+}
+
+const metadata: Metadata = {
   title: { default: 'POS demo · Basekick', template: '%s · POS demo · Basekick' },
   description: DESCRIPTION,
   icons: { icon: '/brand/favicon.svg' },

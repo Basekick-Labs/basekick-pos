@@ -13,6 +13,12 @@ It runs on Basekick as one app, one Postgres (attached as `DATABASE_URL`) and an
 task create --app <app> --name reset --schedule "0 4 * * *" --path /_basekick/reset
 ```
 
+## Build yours on Basekick
+
+This POS is one app, one Postgres and a nightly task. Your coding agent can ship the same on Basekick: apps, Postgres and scheduled tasks, from the CLI or its MCP server. Fork this one and make it your shop.
+
+**[Get early access at basekick.ai](https://basekick.ai/#early-access)**, then read [the docs](https://basekick.ai/docs) to deploy your first app.
+
 ## Run locally
 
 ```sh
