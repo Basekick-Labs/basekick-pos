@@ -37,3 +37,9 @@ Project `pos-demo` (`prj_01ma2pk4t13dfyxezc708qaf4a`), play org.
 ## Out of scope
 
 Accounts, taxes, discounts, refunds, real payments, multiple registers.
+
+## Deployed (2026-12-17)
+
+- **App:** `pos` (`app_01ma2pwb5mz070kvbwcb577p3h`), small, at https://pos-bjlr.stl.basekick.dev. Live since 19:20Z.
+- **Database:** `pos-db` (`db_01ma2pwcferhrh0rrqfz3edhgk`), small, internal only, attached as `DATABASE_URL`.
+- **Task:** `reset` (`tsk_01ma2py11trx2rfxeyg86sxfwr`), `0 4 * * *`. Its first run is 2026-12-18 04:00Z.
